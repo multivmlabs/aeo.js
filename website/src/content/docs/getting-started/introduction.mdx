@@ -1,6 +1,6 @@
 ---
 title: Introduction
-description: What is aeo.js and why you need Answer Engine Optimization.
+description: What Answer Engine Optimization means and which files aeo.js generates.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -9,13 +9,11 @@ import { Aside } from '@astrojs/starlight/components';
 
 ## What is Answer Engine Optimization?
 
-Answer Engine Optimization (AEO) is the practice of making your website discoverable and citable by AI-powered answer engines like **ChatGPT**, **Claude**, **Perplexity**, and **SearchGPT**.
-
-Unlike traditional SEO which focuses on search engine result pages (SERPs), AEO ensures your content is understood and referenced by Large Language Models (LLMs) when they generate answers.
+Answer Engine Optimization (AEO) includes making your site easier for answer engines to find and read. Publish a sitemap, clear crawler rules, and machine-readable copies of your pages so you can check what your site makes available to those engines.
 
 ## Why aeo.js?
 
-AI crawlers and LLMs look for specific files and formats that most websites don't provide:
+aeo.js can generate these files from your site's content.
 
 - **`llms.txt`** — A concise summary of your site written for LLMs
 - **`llms-full.txt`** — Full content concatenated for deep ingestion
@@ -23,13 +21,11 @@ AI crawlers and LLMs look for specific files and formats that most websites don'
 - **`docs.json`** — Documentation manifest for content discovery
 - **Raw Markdown** — Per-page `.md` files for clean content extraction
 
-**aeo.js** generates all of these automatically from your existing pages — no manual work required.
-
 ## How it works
 
 1. **Install** the package and add the plugin for your framework
 2. **Build** your site as usual
-3. **aeo.js** scans your output, extracts content, and generates all AEO files
+3. **aeo.js** extracts the detected content and writes the configured files
 4. The optional **widget** lets visitors toggle between human and AI views of your pages
 
 ## Scope: what aeo.js does and doesn't influence
@@ -40,7 +36,7 @@ AEO is the **on-site** half of being discoverable by AI engines — there's an o
 Improves machine-readable access to **your own site**:
 
 - generates `llms.txt`, `llms-full.txt`, `ai-index.json`, raw markdown copies, JSON-LD schema, and a sitemap
-- structures content so AI crawlers can fetch, parse, and quote it
+- publishes copies of detected content that you can fetch and inspect
 - audits and scores your page-level citability so you know where to improve
 </Aside>
 

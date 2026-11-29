@@ -22,18 +22,16 @@ Allow: /
 
 ## llms.txt
 
-A concise, LLM-readable summary of your site. This is the first file AI crawlers look for — it tells them what your site is about and where to find content.
+A text summary with links to pages the generator finds. After building, open `llms.txt` in your output directory and check that it lists the page titles and public URLs you expect. You can also fetch the same file at `/llms.txt` once you serve that directory.
 
 ```txt
 # My Site
 
-A site optimized for AI discovery
+## Documentation
 
-## Pages
+### about.md
 
-- [Home](https://mysite.com/)
-- [About](https://mysite.com/about)
-- [Blog](https://mysite.com/blog)
+- [About My Site](https://mysite.com/about)
 ```
 
 ## llms-full.txt

@@ -1,12 +1,12 @@
 ---
 title: aeo.js
-description: Answer Engine Optimization for the modern web. Make your site discoverable by AI crawlers and LLMs.
+description: Generate llms.txt, robots.txt, a sitemap, and structured data from your site content.
 template: splash
 head:
   - tag: title
     content: 'aeo.js — Answer Engine Optimization for the Modern Web'
 hero:
-  tagline: Make your site discoverable by ChatGPT, Claude, Perplexity, and every AI answer engine, automatically.
+  tagline: Publish machine-readable versions of your pages, then check what crawlers can fetch.
   actions:
     - text: Get Started
       link: /getting-started/introduction/
@@ -22,8 +22,10 @@ import HomepageContributors from '../../components/HomepageContributors.astro';
 
 ## Quick Start
 
+These examples use `aeo.js@0.0.16` from npm.
+
 ```bash
-npm install aeo.js
+npm install aeo.js@0.0.16
 ```
 
 <Tabs>
@@ -134,53 +136,30 @@ npm install aeo.js
     ```
   </TabItem>
   <TabItem label="CLI">
-    No framework needed — run standalone:
+    Run these commands from your project root. The CLI writes the files to `dist`.
 
     ```bash
-    # Generate all AEO files
-    npx aeo.js generate --url https://mysite.com --title "My Site"
-
-    # Scaffold a config file
-    npx aeo.js init
-
-    # Check your setup
-    npx aeo.js check
+    npx aeo.js generate --url https://mysite.com --title "My Site" --out dist
+    npx aeo.js check --url https://mysite.com --out dist
     ```
+
+    Use `npx aeo.js init` to create an `aeo.config.ts` starter file for a framework integration. The standalone commands above take their settings from flags and defaults.
   </TabItem>
 </Tabs>
 
 ## What is AEO?
 
-Answer Engine Optimization (AEO) is the practice of making your website discoverable and citable by AI-powered answer engines like ChatGPT, Claude, Perplexity, and SearchGPT.
+Answer Engine Optimization (AEO) includes making your site easier for answer engines to find and read.
 
-**aeo.js** auto-generates the files these engines look for and provides a drop-in widget that shows visitors how your site appears to AI. First-class support for Astro, Next.js, Vite, Nuxt, Angular, and Webpack — or run standalone via CLI.
+**aeo.js** generates files such as `llms.txt`, `robots.txt`, and `sitemap.xml`. The optional widget lets visitors read the Markdown copy of a page.
 
 ## Why AEO matters
 
-<div class="why-aeo-grid">
-  <div class="why-card">
-    <div class="why-stat">58%</div>
-    <div class="why-label">of searches</div>
-    <div class="why-desc">end without a click — AI gives the answer directly</div>
-  </div>
-  <div class="why-card">
-    <div class="why-stat">40%</div>
-    <div class="why-label">of Gen Z</div>
-    <div class="why-desc">prefer AI assistants over traditional search engines</div>
-  </div>
-  <div class="why-card">
-    <div class="why-stat">97%</div>
-    <div class="why-label">of sites</div>
-    <div class="why-desc">have no llms.txt or structured data for AI crawlers</div>
-  </div>
-  <div class="why-card">
-    <div class="why-stat">1 min</div>
-    <div class="why-label">to set up</div>
-    <div class="why-desc">aeo.js generates robots.txt, llms.txt, schema &amp; more</div>
-  </div>
-</div>
+1. Add `src/about.md` with a heading and one paragraph, then run `generate` from the CLI tab above.
+2. Open `dist/llms.txt` and check the page title and URL. Open `dist/about.md` or `dist/llms-full.txt` and look for your paragraph.
+3. On your deployed site, fetch `/llms.txt` and `/about.md` to check that both files are served. Run `npx aeo.js check https://mysite.com` with your site's URL to audit the deployment.
 
-If your site isn't optimized for AI engines, you're invisible to a growing share of users who never open a search results page. AEO is the new SEO.
+These checks tell you which files and content your site exposes. Each answer engine decides which sources to use.
 
 ## Widget
 
@@ -211,19 +190,19 @@ React and Vue wrapper components are also available:
 <Tabs>
   <TabItem label="React">
     ```tsx
-    import { AeoReactWidget } from 'aeo.js/react';
+    import { AeoWidgetComponent } from 'aeo.js/react';
 
-    <AeoReactWidget config={{ title: 'My Site', url: 'https://mysite.com' }} />
+    <AeoWidgetComponent config={{ title: 'My Site', url: 'https://mysite.com' }} />
     ```
   </TabItem>
   <TabItem label="Vue">
     ```vue
     <script setup>
-    import { AeoVueWidget } from 'aeo.js/vue';
+    import { AeoWidgetVue } from 'aeo.js/vue';
     </script>
 
     <template>
-      <AeoVueWidget :config="{ title: 'My Site', url: 'https://mysite.com' }" />
+      <AeoWidgetVue :config="{ title: 'My Site', url: 'https://mysite.com' }" />
     </template>
     ```
   </TabItem>
@@ -246,6 +225,7 @@ export default defineConfig({
     llmsTxt: true,
     llmsFullTxt: true,
     rawMarkdown: true,
+    manifest: true,
     sitemap: true,
     aiIndex: true,
     schema: true,
@@ -273,17 +253,17 @@ export default defineConfig({
 
 ## Generated Files
 
-After building, your output directory contains:
+The CLI example with `src/about.md` writes the following files to `dist`. The Markdown files depend on the content the generator finds.
 
 ```
-public/
+dist/
 ├── robots.txt          # AI-crawler directives
 ├── llms.txt            # Short LLM-readable summary
 ├── llms-full.txt       # Full content for LLMs
 ├── sitemap.xml         # Standard sitemap
 ├── docs.json           # Documentation manifest
 ├── ai-index.json       # AI content index
-├── index.md            # Markdown for /
+├── schema.json         # JSON-LD structured data
 └── about.md            # Markdown for /about
 ```
 

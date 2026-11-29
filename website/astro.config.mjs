@@ -1,15 +1,19 @@
 // @ts-check
+import { readFile, writeFile } from 'node:fs/promises';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { aeoAstroIntegration } from 'aeo.js/astro';
 
+const site = 'https://aeojs.org';
+const description = 'Generate llms.txt, robots.txt, a sitemap, and structured data from your site content.';
+
 export default defineConfig({
-	site: 'https://aeojs.org',
+	site,
 	integrations: [
 		aeoAstroIntegration({
 			title: 'aeo.js — Answer Engine Optimization for the Modern Web',
-			description: 'Make your website discoverable by ChatGPT, Claude, Perplexity & AI search engines. Auto-generates llms.txt, robots.txt, sitemap, JSON-LD structured data & more.',
-			url: 'https://aeojs.org',
+			description,
+			url: site,
 			// Starlight serves src/content/docs/** at the site root, so point the
 			// content scan at the collection root. Without this it defaults to
 			// 'src/content' and emits phantom /docs/* URLs (404s) in the sitemap.
@@ -41,9 +45,23 @@ export default defineConfig({
 				},
 			},
 		}),
+		{
+			name: 'remove-sitemap-home-alias',
+			hooks: {
+				// The installed aeo.js generator lists both index.mdx and the built homepage.
+				'astro:build:done': async ({ dir }) => {
+					const path = new URL('sitemap.xml', dir);
+					const xml = await readFile(path, 'utf8');
+					const alias = new URL('/index', site).href;
+					const sitemap = xml.replace(/\s*<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g,
+						(entry, location) => location === alias ? '' : entry);
+					if (sitemap !== xml) await writeFile(path, sitemap);
+				},
+			},
+		},
 		starlight({
 			title: 'aeo.js',
-			description: 'Make your website discoverable by ChatGPT, Claude, Perplexity & AI search engines. Auto-generates llms.txt, robots.txt, sitemap, JSON-LD structured data & more. Works with Next.js, Astro, Vite, Nuxt, SvelteKit, Remix & Angular.',
+			description,
 			social: [],
 			components: {
 				Header: './src/components/Header.astro',

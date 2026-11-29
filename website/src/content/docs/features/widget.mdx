@@ -46,25 +46,25 @@ export function AeoWidgetLoader() {
 
 ## Framework components
 
-aeo.js ships React, Vue, and Svelte wrapper components:
+aeo.js ships React and Vue wrapper components:
 
 ### React
 
 ```tsx
-import { AeoReactWidget } from 'aeo.js/react';
+import { AeoWidgetComponent } from 'aeo.js/react';
 
-<AeoReactWidget config={{ title: 'My Site', url: 'https://mysite.com' }} />
+<AeoWidgetComponent config={{ title: 'My Site', url: 'https://mysite.com' }} />
 ```
 
 ### Vue
 
 ```vue
 <script setup>
-import { AeoVueWidget } from 'aeo.js/vue';
+import { AeoWidgetVue } from 'aeo.js/vue';
 </script>
 
 <template>
-  <AeoVueWidget :config="{ title: 'My Site', url: 'https://mysite.com' }" />
+  <AeoWidgetVue :config="{ title: 'My Site', url: 'https://mysite.com' }" />
 </template>
 ```
 

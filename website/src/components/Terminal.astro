@@ -22,9 +22,7 @@
         <span class="t-cmd" id="cmd-install"></span><span class="t-cursor">▌</span>
       </div>
       <div class="terminal-output" id="out-install">
-        <div class="t-dim">added 1 package in 2s</div>
-        <br/>
-        <div><span class="t-green">✓</span> <span class="t-dim">Ready — run</span> <span class="t-white">npx aeo.js init</span> <span class="t-dim">to get started</span></div>
+        <div><span class="t-dim">Run</span> <span class="t-white">npx aeo.js init</span> <span class="t-dim">to create a starter config.</span></div>
       </div>
     </div>
 
@@ -35,14 +33,9 @@
       </div>
       <div class="terminal-output" id="out-audit">
         <br/>
-        <div class="t-white">GEO Readiness Score: 92/100 (Excellent)</div>
-        <div class="t-dim">══════════════════════════════════════</div>
-        <br/>
-        <div><span class="t-green">✓</span> <span class="t-dim">AI Access:</span> <span class="t-white">20/20</span></div>
-        <div><span class="t-green">✓</span> <span class="t-dim">Content Structure:</span> <span class="t-white">20/20</span></div>
-        <div><span class="t-green">✓</span> <span class="t-dim">Schema Presence:</span> <span class="t-white">20/20</span></div>
-        <div><span class="t-green">✓</span> <span class="t-dim">Meta Quality:</span> <span class="t-white">16/20</span></div>
-        <div><span class="t-green">✓</span> <span class="t-dim">Citability:</span> <span class="t-white">16/20</span></div>
+        <div class="t-white">[aeo.js] AEO Configuration Check</div>
+        <div class="t-dim">Output dir: dist</div>
+        <div><span class="t-green">+</span> <span class="t-dim">llms.txt generation enabled</span></div>
       </div>
     </div>
 
@@ -54,14 +47,14 @@
       <div class="terminal-output" id="out-generate">
         <br/>
         <div class="t-dim">[aeo.js] Generating AEO files...</div>
-        <div><span class="t-green">✓</span> <span class="t-white">robots.txt</span> <span class="t-dim">— AI crawler directives</span></div>
-        <div><span class="t-green">✓</span> <span class="t-white">llms.txt</span> <span class="t-dim">— LLM summary</span></div>
-        <div><span class="t-green">✓</span> <span class="t-white">llms-full.txt</span> <span class="t-dim">— full content for LLMs</span></div>
-        <div><span class="t-green">✓</span> <span class="t-white">sitemap.xml</span> <span class="t-dim">— sitemap</span></div>
-        <div><span class="t-green">✓</span> <span class="t-white">schema.json</span> <span class="t-dim">— JSON-LD structured data</span></div>
-        <div><span class="t-green">✓</span> <span class="t-white">ai-index.json</span> <span class="t-dim">— AI content index</span></div>
-        <br/>
-        <div class="t-dim">Generated <span class="t-white">6 files</span> in 42ms</div>
+        <div class="t-dim">[aeo.js] Generated 7 files:</div>
+        <div class="t-white">&nbsp; - robots.txt</div>
+        <div class="t-white">&nbsp; - llms.txt</div>
+        <div class="t-white">&nbsp; - llms-full.txt</div>
+        <div class="t-white">&nbsp; - docs.json</div>
+        <div class="t-white">&nbsp; - sitemap.xml</div>
+        <div class="t-white">&nbsp; - ai-index.json</div>
+        <div class="t-white">&nbsp; - schema.json</div>
       </div>
     </div>
 
@@ -85,8 +78,8 @@
 
 <script>
   const COMMANDS: Record<string, string> = {
-    install: 'npm install aeo.js',
-    audit: 'npx aeo.js audit',
+    install: 'npm install aeo.js@0.0.16',
+    audit: 'npx aeo.js check',
     generate: 'npx aeo.js generate',
   };
 
