@@ -8,6 +8,8 @@ description: Make a website discoverable by AI answer engines (ChatGPT, Claude, 
 Open-source library that makes sites readable and citable by AI answer engines.
 npm: `aeo.js` · docs: https://aeojs.org · repo: https://github.com/rubenmarcus/aeo.js
 
+The commands below run against npm release `0.0.16`.
+
 ## When to use
 
 - The user wants their site to show up in ChatGPT, Claude, Perplexity or Google AI answers.
@@ -17,27 +19,28 @@ npm: `aeo.js` · docs: https://aeojs.org · repo: https://github.com/rubenmarcus
 ## Quick audit (no install)
 
 ```bash
-npx aeo.js check https://example.com
+npx --yes aeo.js@0.0.16 check https://example.com
 ```
 
-Prints a 0-100 GEO readiness score across six categories: AI Access (16),
-Agent Protocols (30), Schema Presence (15), Content Structure, Meta Quality,
-Citability (13 each). Use `--json` for machine-readable output. Audit before
-and after any change to measure the delta.
+Prints a 0-100 readiness score across AI Access, Content Structure, Schema
+Presence, Meta Quality, and Citability. Use `--json` for machine-readable
+output. The sixth category, Agent Protocols, is on `main` for the unreleased
+`0.0.17`.
 
 ## Set up a project
 
 ```bash
-npx aeo.js init --url https://example.com --yes
+npx --yes aeo.js@0.0.16 init
+npx --yes aeo.js@0.0.16 generate --url https://example.com --title "My Site" --out dist
 ```
 
-Detects the framework from package.json, writes `aeo.config.ts` prefilled
-with title/url/description, and generates the full file set in one run:
-`robots.txt` (with AI bot rules), `llms.txt`, `llms-full.txt`, `sitemap.xml`,
-`ai-index.json`, `schema.json`, `docs.json`, per-page markdown.
+`init` writes an `aeo.config.ts` starter file for framework integrations.
+`generate` takes its settings from flags and defaults. Check your output for
+`robots.txt`, `llms.txt`, `llms-full.txt`, `sitemap.xml`, `ai-index.json`,
+`schema.json`, `docs.json`, and Markdown copies of any pages it found.
 
-Interactive without `--yes`; never prompts when stdin is not a TTY, so it is
-safe inside agents and CI.
+Framework-aware scaffolding and the `init --yes` flag are on `main` for the
+unreleased `0.0.17`. The `--yes` before the package name above belongs to `npx`.
 
 ## Framework integration
 
@@ -56,7 +59,7 @@ safe inside agents and CI.
 Expose audit/generate as MCP tools for Claude Code, Cursor, etc.:
 
 ```bash
-claude mcp add aeo -- npx -y aeo.js mcp
+claude mcp add aeo -- npx -y aeo.js@0.0.16 mcp
 ```
 
 Tools: `audit_url`, `score_citability` (score draft content before
@@ -66,9 +69,6 @@ publishing), `generate_aeo_files`.
 
 - **AI Access low**: robots.txt blocks AI crawlers (GPTBot, ClaudeBot,
   PerplexityBot, Google-Extended) or llms.txt/sitemap missing.
-- **Agent Protocols low**: none of the emerging agent standards published
-  (MCP card, WebMCP, Web Bot Auth, OAuth metadata, ARD, api-catalog,
-  agent-skills, DNS-AID). Most sites score near zero here.
 - **Schema Presence low**: missing Organization/FAQPage JSON-LD, no `sameAs`
   social profiles, no Person author schema.
 - **Content Structure low**: client-rendered only (crawlers fetch raw HTML
